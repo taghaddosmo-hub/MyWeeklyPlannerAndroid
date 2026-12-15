@@ -57,7 +57,7 @@ class PrayerRefreshWorker(context: Context, params: WorkerParameters) : Coroutin
 
     private fun schedulePrayerAlarm(id: String, title: String, time: String) {
         val parsed = SimpleDateFormat("HH:mm", Locale.US).parse(time) ?: return
-        val parsedCalendar = Calendar.getInstance().apply { time = parsed }
+        val parsedCalendar = Calendar.getInstance().apply { this.time = parsed }
         val cal = Calendar.getInstance().apply {
             set(Calendar.HOUR_OF_DAY, parsedCalendar.get(Calendar.HOUR_OF_DAY))
             set(Calendar.MINUTE, parsedCalendar.get(Calendar.MINUTE))
