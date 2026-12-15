@@ -17,3 +17,12 @@ Chrome's existing IndexedDB/localStorage data is separate from this app's WebVie
 ## Scope
 
 This is an installable Android project with the Version 9 interface embedded locally. It is not yet a full native UI rewrite, and AzanGoo is not yet integrated internally.
+
+
+## Updated planner build
+
+The GitHub Actions workflow is `.github/workflows/android.yml`. It installs Gradle 8.7 directly (this source archive does not include `gradlew`) and builds `app/build/outputs/apk/debug/app-debug.apk`.
+
+Prayer times are retrieved from the AlAdhan API using the city and country entered in the in-app prayer screen. The app does not read Azangoo's private application data. Activity reminders use Android notifications and AlarmManager. Android 13+ notification permission and Android 12+ exact-alarm access may need to be enabled by the user.
+
+Before installing over an existing installation, ensure the APK is signed with the same signing key as the installed app; otherwise Android requires uninstalling the old app, which can erase its local WebView data.
