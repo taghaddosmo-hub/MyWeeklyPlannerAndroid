@@ -1,6 +1,6 @@
 package com.example.myweeklyplanner
 
-import android.app.NotificationChannel
+import android.app.PendingIntent
 import android.app.NotificationManager
 import android.content.BroadcastReceiver
 import android.content.Context
